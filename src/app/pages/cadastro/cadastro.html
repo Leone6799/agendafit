@@ -1,0 +1,83 @@
+<div class="page-centered">
+  <div class="container">
+    <div class="glass-card p-4">
+      <div class="text-center spacer-24">
+        <div class="logo-wrap">
+          <img src="logo-agendafit.svg" alt="Logo AgendaFit" />
+        </div>
+        <div class="page-title">Criar conta</div>
+        <p class="page-subtitle">
+          Entre para o AgendaFit e gerencie suas consultas com mais praticidade.
+        </p>
+      </div>
+
+      @if (message) {
+        <div
+          class="alert app-alert mb-3"
+          [class.alert-success]="messageType === 'success'"
+          [class.alert-danger]="messageType === 'danger'"
+        >
+          {{ message }}
+        </div>
+      }
+
+      <div class="mb-3">
+        <label class="form-label">Nome completo</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="nome"
+          placeholder="Digite seu nome"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="email"
+          placeholder="Digite seu e-mail"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Telefone</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="telefone"
+          placeholder="Digite seu telefone"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="senha"
+          placeholder="Digite sua senha"
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Confirmar senha</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="confirmarSenha"
+          placeholder="Confirme sua senha"
+        />
+      </div>
+
+      <button class="btn btn-primary w-100 mb-3" (click)="cadastrar()">
+        Cadastrar
+      </button>
+
+      <a class="btn btn-outline-secondary w-100" routerLink="/">
+        Voltar para login
+      </a>
+    </div>
+  </div>
+</div>

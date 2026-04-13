@@ -1,0 +1,120 @@
+<header class="app-header">
+  <div class="container">
+    <div class="app-header-inner">
+      <div class="header-brand">
+        <img src="logo-agendafit.svg" alt="Logo AgendaFit" class="logo-small" />
+        <div>
+          <p class="header-brand-title">AgendaFit</p>
+          <p class="header-brand-subtitle">Sua rotina nutricional organizada</p>
+        </div>
+      </div>
+
+      <button class="header-action" type="button">
+        <i class="bi bi-bell"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <div class="container">
+    @if (message) {
+      <div
+        class="alert app-alert mb-3 d-flex justify-content-between align-items-center"
+        [class.alert-success]="messageType === 'success'"
+        [class.alert-danger]="messageType === 'danger'"
+      >
+        <span>{{ message }}</span>
+        <button class="btn-close" type="button" (click)="fecharMensagem()"></button>
+      </div>
+    }
+
+    <div class="section-card mb-4">
+      <div class="section-title">Horários disponíveis</div>
+
+      <ul class="list-group">
+        @for (horario of horariosDisponiveis; track horario) {
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="slot-time">{{ horario }}</div>
+              <div class="slot-caption">Atendimento nutricional disponível</div>
+            </div>
+
+            <button class="btn btn-primary px-3" style="height: 42px;" (click)="agendar(horario)">
+              Agendar
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="section-card mb-4">
+      <div class="section-title">Minhas consultas</div>
+
+      <div class="d-grid" style="gap: 12px;">
+        @for (consulta of consultas; track consulta.id; let i = $index) {
+          <div class="appointment-card">
+            <div class="d-flex justify-content-between align-items-start spacer-16">
+              <div>
+                <div class="fw-bold">Consulta nutricional</div>
+                <div class="small-muted">
+                  {{ consulta.data }} às {{ consulta.horario }}
+                </div>
+              </div>
+
+              <span
+                class="badge-status"
+                [ngClass]="{
+                  'status-confirmada': consulta.status === 'Confirmada',
+                  'status-agendada': consulta.status === 'Agendada',
+                  'status-cancelada': consulta.status === 'Cancelada'
+                }"
+              >
+                {{ consulta.status }}
+              </span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-success" (click)="confirmar(i)">
+                Confirmar consulta
+              </button>
+              <button class="btn btn-danger" (click)="cancelar(i)">
+                Cancelar consulta
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <button class="btn btn-outline-success w-100" (click)="abrirWhatsapp()">
+      Tirar dúvidas no WhatsApp
+    </button>
+  </div>
+</div>
+
+<nav class="app-bottom-nav">
+  <div class="d-flex justify-content-around">
+    <a class="nav-link active" routerLink="/agenda">
+      <i class="bi bi-calendar2-week"></i>
+      <span>Agenda</span>
+    </a>
+
+    @if (isLogged()) {
+      <button class="nav-link border-0 bg-transparent" type="button" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Sair</span>
+      </button>
+    } @else {
+      <a class="nav-link" routerLink="/">
+        <i class="bi bi-house-door"></i>
+        <span>Login</span>
+      </a>
+
+      <a class="nav-link" routerLink="/cadastro">
+        <i class="bi bi-person-plus"></i>
+        <span>Cadastro</span>
+      </a>
+    }
+  </div>
+</nav>

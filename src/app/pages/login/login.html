@@ -1,0 +1,54 @@
+<div class="page-centered">
+  <div class="container">
+    <div class="glass-card p-4 p-md-5">
+      <div class="text-center spacer-24">
+        <div class="logo-wrap">
+          <img src="logo-agendafit.svg" alt="Logo AgendaFit" />
+        </div>
+
+        <div class="brand-name">AgendaFit</div>
+        <p class="brand-tagline">
+          Nutrição com organização, leveza e cuidado no seu dia a dia.
+        </p>
+      </div>
+
+      @if (message) {
+        <div
+          class="alert app-alert mb-3"
+          [class.alert-success]="messageType === 'success'"
+          [class.alert-danger]="messageType === 'danger'"
+        >
+          {{ message }}
+        </div>
+      }
+
+      <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="email"
+          placeholder="Digite seu e-mail"
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="senha"
+          placeholder="Digite sua senha"
+        />
+      </div>
+
+      <button class="btn btn-primary w-100 mb-3" (click)="entrar()">
+        Entrar
+      </button>
+
+      <a class="btn btn-outline-secondary w-100" routerLink="/cadastro">
+        Criar conta
+      </a>
+    </div>
+  </div>
+</div>
